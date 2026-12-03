@@ -1,587 +1,147 @@
-<!DOCTYPE html>    
+<!DOCTYPE html>
 <html lang="en">
-<head> 
-    <meta charset="UTF-8"> 
+<head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23A4358F'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm4 12h-8v-1c0-1.33 2.67-2 4-2s4 .67 4 2v1z'/%3E%3C/svg%3E">
     <title>FAQ · AI Assistant</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif; }
 
-        
-        body {
-            background: linear-gradient(145deg, #FFF8FC 0%, #FDF0FA 100%);
-            color: #2D1B2E;
-            min-height: 100vh;
-            padding: 20px;
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        header {
-            text-align: center;
-            padding: 40px 20px 20px;
-            margin-bottom: 20px;
-        }
-
+        body { background: linear-gradient(145deg, #FFF8FC 0%, #FDF0FA 100%); color: #2D1B2E; min-height: 100vh; padding: 20px; overflow-x: hidden; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        header { text-align: center; padding: 40px 20px 20px; margin-bottom: 20px; }
         h1 {
-            font-size: 3rem;
-            margin-bottom: 12px;
+            font-size: 3rem; margin-bottom: 12px;
             background: linear-gradient(135deg, #5E185B, #A4358F, #EBB2E6);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: 0 2px 8px rgba(94, 24, 91, 0.12);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
         }
-
         .subtitle {
-            font-size: 1.2rem;
-            color: #5E185B;
-            max-width: 700px;
-            margin: 0 auto 30px;
-            line-height: 1.5;
-            font-weight: 450;
-            background: rgba(235, 178, 230, 0.2);
-            display: inline-block;
-            padding: 8px 24px;
-            border-radius: 60px;
-            backdrop-filter: blur(2px);
+            font-size: 1.2rem; color: #5E185B; max-width: 700px; margin: 0 auto 30px; line-height: 1.5; font-weight: 450;
+            background: rgba(235, 178, 230, 0.2); display: inline-block; padding: 8px 24px; border-radius: 60px;
         }
 
         .faq-section {
-            background: rgba(255, 248, 253, 0.95);
-            backdrop-filter: blur(2px);
-            border-radius: 28px;
-            padding: 28px 32px;
-            margin-bottom: 40px;
-            box-shadow: 0 12px 30px rgba(94, 24, 91, 0.08), 0 1px 2px rgba(0,0,0,0.02);
-            border: 1px solid rgba(235, 178, 230, 0.5);
+            background: rgba(255, 248, 253, 0.95); border-radius: 28px; padding: 28px 32px; margin-bottom: 40px;
+            box-shadow: 0 12px 30px rgba(94, 24, 91, 0.08), 0 1px 2px rgba(0,0,0,0.02); border: 1px solid rgba(235, 178, 230, 0.5);
         }
-
-        .faq-title {
-            color: #5E185B;
-            font-size: 2rem;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-weight: 700;
-        }
-
-        .faq-container {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
+        .faq-title { color: #5E185B; font-size: 2rem; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; font-weight: 700; }
+        .faq-container { display: flex; flex-direction: column; gap: 14px; }
         .faq-item {
-            background: #ffffff;
-            border-radius: 20px;
-            padding: 18px 24px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            border: 1px solid #F0CFEC;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            background: #fff; border-radius: 20px; padding: 18px 24px; cursor: pointer; transition: all 0.2s ease;
+            border: 1px solid #F0CFEC; box-shadow: 0 1px 2px rgba(0,0,0,0.02);
         }
+        .faq-item:hover { background: #FFF9FE; border-color: #EBB2E6; transform: translateY(-2px); box-shadow: 0 10px 20px -5px rgba(94, 24, 91, 0.12); }
+        .faq-question { display: flex; justify-content: space-between; align-items: center; font-size: 1.05rem; font-weight: 600; color: #3D1A3E; }
+        .faq-question:focus-visible { outline: 2px solid #A4358F; outline-offset: 4px; border-radius: 8px; }
+        .faq-icon { color: #A4358F; transition: transform 0.2s ease; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1); color: #4A2D4B; line-height: 1.55; margin-top: 0; }
+        .faq-item.active .faq-answer { max-height: 260px; margin-top: 16px; }
+        .faq-item.active .faq-icon { transform: rotate(180deg); }
 
-        .faq-item:hover {
-            background: #FFF9FE;
-            border-color: #EBB2E6;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px -5px rgba(94, 24, 91, 0.12);
-        }
-
-        .faq-question {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: #3D1A3E;
-        }
-
-        .faq-icon {
-            color: #A4358F;
-            transition: transform 0.2s ease;
-        }
-
-        .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-            color: #4A2D4B;
-            line-height: 1.55;
-            margin-top: 0;
-        }
-
-        .faq-item.active .faq-answer {
-            max-height: 260px;
-            margin-top: 16px;
-        }
-
-        .faq-item.active .faq-icon {
-            transform: rotate(180deg);
-        }
-
-        .info-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 28px;
-            margin-bottom: 80px;
-        }
-
-        .card {
-            background: #ffffff;
-            border-radius: 28px;
-            padding: 26px;
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0,0,0,0.05);
-            border: 1px solid #F5D9F2;
-            transition: 0.2s;
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 30px -12px rgba(94, 24, 91, 0.15);
-            border-color: #EBB2E6;
-        }
-
-        .card h2 {
-            color: #5E185B;
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.4rem;
-            font-weight: 600;
-        }
-
-        .card p {
-            color: #4A2D4B;
-            line-height: 1.55;
-        }
+        .info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-bottom: 80px; }
+        .card { background: #fff; border-radius: 28px; padding: 26px; box-shadow: 0 6px 14px rgba(0,0,0,0.02), 0 1px 3px rgba(0,0,0,0.05); border: 1px solid #F5D9F2; transition: 0.2s; }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 20px 30px -12px rgba(94, 24, 91, 0.15); border-color: #EBB2E6; }
+        .card h2 { color: #5E185B; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; font-size: 1.4rem; font-weight: 600; }
+        .card p { color: #4A2D4B; line-height: 1.55; }
 
         .ai-agent-button {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            background: linear-gradient(125deg, #5E185B, #A4358F);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            z-index: 1000;
-            box-shadow: 0 10px 22px rgba(94, 24, 91, 0.35);
-            transition: 0.25s;
-            animation: gentlePulse 2s infinite;
+            position: fixed; bottom: 30px; right: 30px; width: 70px; height: 70px; border-radius: 50%;
+            background: linear-gradient(125deg, #5E185B, #A4358F); display: flex; justify-content: center; align-items: center;
+            cursor: pointer; z-index: 1000; box-shadow: 0 10px 22px rgba(94, 24, 91, 0.35); transition: 0.25s; animation: gentlePulse 2s infinite;
         }
-
-        .ai-agent-button:hover {
-            transform: scale(1.07);
-            box-shadow: 0 18px 28px rgba(94, 24, 91, 0.45);
-        }
-
-        .ai-agent-button i {
-            font-size: 32px;
-            color: white;
-        }
-
-        .agent-message ul, .agent-message ol {
-            margin: 8px 0 8px 20px;
-            padding-left: 0;
-        }
-        .agent-message li {
-            margin-bottom: 6px;
-            line-height: 1.5;
-        }
-        .agent-message ol {
-            list-style-type: decimal;
-        }
-        .agent-message ul {
-            list-style-type: disc;
-        }
-
+        .ai-agent-button:hover { transform: scale(1.07); box-shadow: 0 18px 28px rgba(94, 24, 91, 0.45); }
+        .ai-agent-button i { font-size: 32px; color: #fff; }
         .notification {
-            position: absolute;
-            top: -5px;
-            right: -5px;
-            width: 24px;
-            height: 24px;
-            background: #EF4444;
-            border-radius: 50%;
-            color: white;
-            font-size: 12px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-weight: bold;
-            border: 2px solid white;
+            position: absolute; top: -5px; right: -5px; width: 24px; height: 24px; background: #EF4444; border-radius: 50%;
+            color: #fff; font-size: 12px; display: flex; justify-content: center; align-items: center; font-weight: bold; border: 2px solid #fff;
         }
 
         .chat-modal {
-            position: fixed;
-            bottom: 110px;
-            right: 30px;
-            width: 400px;
-            height: 560px;
-            background: #FFFFFF;
-            border-radius: 28px;
-            z-index: 1001;
-            display: none;
-            flex-direction: column;
-            overflow: hidden;
-            border: 1px solid #EBB2E6;
-            box-shadow: 0 25px 45px -12px rgba(94, 24, 91, 0.2);
+            position: fixed; bottom: 110px; right: 30px; width: 400px; height: 560px; background: #fff; border-radius: 28px; z-index: 1001;
+            display: none; flex-direction: column; overflow: hidden; border: 1px solid #EBB2E6; box-shadow: 0 25px 45px -12px rgba(94, 24, 91, 0.2);
         }
+        .chat-modal.active { display: flex; animation: slideUp 0.28s ease; }
+        .chat-header { background: #FEF7FC; padding: 18px 20px; border-bottom: 1px solid #F5D9F2; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .agent-info { display: flex; align-items: center; gap: 14px; min-width: 0; }
+        .agent-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #5E185B, #A4358F); display: flex; justify-content: center; align-items: center; color: #fff; font-size: 24px; overflow: hidden; flex-shrink: 0; }
+        .agent-info h3 { font-weight: 700; color: #3D1A3E; font-size: 1.2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .agent-status { color: #A4358F; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+        .status-dot { width: 8px; height: 8px; background: #A4358F; border-radius: 50%; }
+        .end-chat-btn {
+            display: none; background: transparent; border: 1px solid #EF4444; color: #EF4444; border-radius: 40px;
+            padding: 6px 14px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 0.2s;
+        }
+        .end-chat-btn:hover { background: #EF4444; color: #fff; }
 
-        .chat-modal.active {
-            display: flex;
-            animation: slideUp 0.28s ease;
-        }
+        .chat-body { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; background: #FFFCFE; }
+        .message { max-width: 88%; padding: 12px 18px; border-radius: 22px; font-size: 14px; line-height: 1.55; box-shadow: 0 1px 1px rgba(0,0,0,0.02); word-wrap: break-word; }
+        .message p { margin-bottom: 12px; }
+        .message p:last-child { margin-bottom: 0; }
+        .message ul, .message ol { margin: 8px 0 8px 20px; padding-left: 0; }
+        .message ul { list-style-type: disc; }
+        .message ol { list-style-type: decimal; }
+        .message li { margin-bottom: 6px; line-height: 1.5; }
+        .message strong, .message b { color: #5E185B; font-weight: 600; }
+        .message em { font-style: italic; }
+        .message code { background: rgba(164, 53, 143, 0.1); padding: 2px 6px; border-radius: 12px; font-family: monospace; font-size: 0.85em; }
+        .agent-message a { color: #2D1B2E; text-decoration: underline; text-underline-offset: 2px; word-break: break-all; transition: color 0.15s ease; }
+        .agent-message a:hover { color: #A4358F; }
+        .user-message a { color: #FCE4F5; text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
+        .user-message a:hover { color: #fff; }
+        .agent-message { background: #FCE4F5; color: #000; align-self: flex-start; border-bottom-left-radius: 6px; text-align: left; word-break: break-word; hyphens: auto; }
+        .user-message { background: #A4358F; color: #fff; align-self: flex-end; border-bottom-right-radius: 6px; }
+        .timestamp { font-size: 10px; color: #9B6B97; margin-top: 8px; text-align: right; }
+        .user-message .timestamp { color: #FCE4F5; }
 
-        .chat-header {
-            background: #FEF7FC;
-            padding: 18px 20px;
-            border-bottom: 1px solid #F5D9F2;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+        .chat-footer { padding: 14px 18px 18px; background: #fff; border-top: 1px solid #F5D9F2; }
+        .chat-input-container { display: flex; gap: 10px; }
+        .chat-input { flex: 1; padding: 12px 16px; border-radius: 40px; background: #FEF7FC; border: 1px solid #EBB2E6; color: #2D1B2E; font-size: 14px; outline: none; transition: 0.2s; }
+        .chat-input:focus { border-color: #A4358F; box-shadow: 0 0 0 3px rgba(164, 53, 143, 0.15); background: #fff; }
+        .send-btn { background: #5E185B; border: none; border-radius: 40px; width: 48px; color: #fff; font-size: 18px; cursor: pointer; transition: 0.2s; }
+        .send-btn:hover { background: #A4358F; transform: scale(0.96); }
 
-        .agent-info {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .agent-avatar {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #5E185B, #A4358F);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            font-size: 24px;
-            overflow: hidden;
-        }
-
-        .agent-info h3 {
-            font-weight: 700;
-            color: #3D1A3E;
-            font-size: 1.2rem;
-        }
-
-        .agent-status {
-            color: #A4358F;
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            background: #A4358F;
-            border-radius: 50%;
-        }
-
-        .chat-body {
-            flex: 1;
-            padding: 20px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            background: #FFFCFE;
-        }
-
-        .message {
-            max-width: 88%;
-            padding: 12px 18px;
-            border-radius: 22px;
-            font-size: 14px;
-            line-height: 1.55;
-            box-shadow: 0 1px 1px rgba(0,0,0,0.02);
-            word-wrap: break-word;
-        }
-
-        .message p {
-            margin-bottom: 12px;
-        }
-        .message p:last-child {
-            margin-bottom: 0;
-        }
-        .message ul, .message ol {
-            margin: 8px 0 8px 20px;
-        }
-        .message li {
-            margin-bottom: 4px;
-        }
-        .message strong, .message b {
-            color: #5E185B;
-            font-weight: 600;
-        }
-        .message em {
-            font-style: italic;
-        }
-        .message code {
-            background: rgba(164, 53, 143, 0.1);
-            padding: 2px 6px;
-            border-radius: 12px;
-            font-family: monospace;
-            font-size: 0.85em;
-        }
-
-        .agent-message a {
-            color:#2D1B2E;
-            text-decoration: underline;
-            text-underline-offset: 2px;
-            word-break: break-all;
-            transition: color 0.15s ease;
-        }
-        .agent-message a:hover {
-            color: #A4358F;
-        }
-
-        .user-message a {
-            color: #FCE4F5;
-            text-decoration: underline;
-            text-underline-offset: 2px;
-            word-break: break-all;
-        }
-        .user-message a:hover {
-            color: #ffffff;
-        }
-
-        .agent-message {
-            background: #FCE4F5;
-            color: #000000;
-            align-self: flex-start;
-            border-bottom-left-radius: 6px;
-            text-align: left;
-            word-break: break-word;
-            hyphens: auto;
-        }
-
-        .user-message {
-            background: #A4358F;
-            color: white;
-            align-self: flex-end;
-            border-bottom-right-radius: 6px;
-        }
-
-        .timestamp {
-            font-size: 10px;
-            color: #9B6B97;
-            margin-top: 8px;
-            text-align: right;
-        }
-
-        .user-message .timestamp {
-            color: #FCE4F5;
-        }
-
-        .chat-footer {
-            padding: 14px 18px 18px;
-            background: #FFFFFF;
-            border-top: 1px solid #F5D9F2;
-        }
-
-        .chat-input-container {
-            display: flex;
-            gap: 10px;
-        }
-
-        .chat-input {
-            flex: 1;
-            padding: 12px 16px;
-            border-radius: 40px;
-            background: #FEF7FC;
-            border: 1px solid #EBB2E6;
-            color: #2D1B2E;
-            font-size: 14px;
-            outline: none;
-            transition: 0.2s;
-        }
-
-        .chat-input:focus {
-            border-color: #A4358F;
-            box-shadow: 0 0 0 3px rgba(164, 53, 143, 0.15);
-            background: #FFFFFF;
-        }
-
-        .send-btn {
-            background: #5E185B;
-            border: none;
-            border-radius: 40px;
-            width: 48px;
-            color: white;
-            font-size: 18px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .send-btn:hover {
-            background: #A4358F;
-            transform: scale(0.96);
-        }
-
-        .typing-indicator {
-            display: none;
-            align-self: flex-start;
-            background: #FCE4F5;
-            padding: 12px 18px;
-            border-radius: 26px;
-        }
-
-        .typing-indicator.active {
-            display: block;
-        }
-
-        .typing-dots {
-            display: flex;
-            gap: 6px;
-        }
-
-        .typing-dots span {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #A4358F;
-            opacity: 0.5;
-            animation: typingAnim 1.4s infinite;
-        }
-
+        .typing-indicator { display: none; align-self: flex-start; background: #FCE4F5; padding: 12px 18px; border-radius: 26px; }
+        .typing-indicator.active { display: block; }
+        .typing-dots { display: flex; gap: 6px; }
+        .typing-dots span { width: 8px; height: 8px; border-radius: 50%; background: #A4358F; opacity: 0.5; animation: typingAnim 1.4s infinite; }
         .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
         .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
 
-        .system-notice {
-            text-align: center;
-            font-size: 11px;
-            color: #5E185B;
-            background: #FCE4F5;
-            padding: 6px 14px;
-            border-radius: 40px;
-            margin: 4px auto;
-            max-width: 92%;
-            border: 1px solid #EBB2E6;
+        .system-notice { text-align: center; font-size: 11px; color: #5E185B; background: #FCE4F5; padding: 6px 14px; border-radius: 40px; margin: 4px auto; max-width: 92%; border: 1px solid #EBB2E6; overflow-wrap: anywhere; }
+        .quick-actions { align-self: flex-start; }
+        .quick-actions button {
+            background: #fff; border: 1px solid #A4358F; color: #5E185B; border-radius: 40px; padding: 8px 16px;
+            font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;
         }
+        .quick-actions button:hover { background: #A4358F; color: #fff; }
 
-        .details-form {
-            background: #FEF7FC;
-            border: 1px solid #EBB2E6;
-            border-radius: 20px;
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            align-self: stretch;
-        }
-
-        .details-form p {
-            font-size: 13px;
-            color: #5E185B;
-            font-weight: 500;
-        }
-
-        .details-form input {
-            padding: 10px 14px;
-            border-radius: 14px;
-            background: white;
-            border: 1px solid #EBB2E6;
-            color: #2D1B2E;
-            font-size: 13px;
-        }
-
-        .details-form input:focus {
-            border-color: #A4358F;
-            outline: none;
-            box-shadow: 0 0 0 2px rgba(164,53,143,0.1);
-        }
-
-        .details-form button {
-            padding: 10px;
-            border-radius: 40px;
-            background: #5E185B;
-            border: none;
-            color: white;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .details-form button:hover {
-            background: #A4358F;
-        }
+        .details-form { background: #FEF7FC; border: 1px solid #EBB2E6; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px; align-self: stretch; }
+        .details-form p { font-size: 13px; color: #5E185B; font-weight: 500; }
+        .details-form input { padding: 10px 14px; border-radius: 14px; background: #fff; border: 1px solid #EBB2E6; color: #2D1B2E; font-size: 13px; }
+        .details-form input:focus { border-color: #A4358F; outline: none; box-shadow: 0 0 0 2px rgba(164,53,143,0.1); }
+        .details-form .row { display: flex; gap: 8px; }
+        .details-form .row button { flex: 1; }
+        .details-form button { padding: 10px; border-radius: 40px; background: #5E185B; border: none; color: #fff; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .details-form button:hover { background: #A4358F; }
+        .details-form button:disabled { opacity: 0.6; cursor: default; }
+        .details-form button.ghost { background: transparent; color: #5E185B; border: 1px solid #EBB2E6; }
 
         .notif-banner {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #5E185B;
-            color: white;
-            padding: 12px 24px;
-            border-radius: 40px;
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            box-shadow: 0 8px 24px rgba(94,24,91,0.3);
-            z-index: 9999;
-            animation: slideDown 0.3s ease;
-            max-width: calc(100vw - 40px);
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #5E185B; color: #fff; padding: 12px 24px; border-radius: 40px;
+            font-size: 13px; display: flex; align-items: center; gap: 12px; box-shadow: 0 8px 24px rgba(94,24,91,0.3); z-index: 9999;
+            animation: slideDown 0.3s ease; max-width: calc(100vw - 40px);
         }
-        .notif-banner button {
-            background: white;
-            color: #5E185B;
-            border: none;
-            border-radius: 20px;
-            padding: 5px 14px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-        }
+        .notif-banner button { background: #fff; color: #5E185B; border: none; border-radius: 20px; padding: 5px 14px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
         .notif-banner button:hover { background: #EBB2E6; }
         .notif-banner .dismiss { background: transparent; color: rgba(255,255,255,0.7); padding: 5px 8px; }
-        .notif-banner .dismiss:hover { background: rgba(255,255,255,0.1); color: white; }
+        .notif-banner .dismiss:hover { background: rgba(255,255,255,0.1); color: #fff; }
 
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateX(-50%) translateY(-12px); }
-            to   { opacity: 1; transform: translateX(-50%) translateY(0); }
-        }
-
-        @keyframes gentlePulse {
-            0% { box-shadow: 0 8px 20px rgba(94,24,91,0.3); }
-            50% { box-shadow: 0 12px 28px rgba(94,24,91,0.5); }
-            100% { box-shadow: 0 8px 20px rgba(94,24,91,0.3); }
-        }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(18px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes typingAnim {
-            0%, 60%, 100% { opacity: 0.4; transform: translateY(0); }
-            30% { opacity: 1; transform: translateY(-4px); }
-        }
+        @keyframes slideDown { from { opacity: 0; transform: translateX(-50%) translateY(-12px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+        @keyframes gentlePulse { 0%, 100% { box-shadow: 0 8px 20px rgba(94,24,91,0.3); } 50% { box-shadow: 0 12px 28px rgba(94,24,91,0.5); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes typingAnim { 0%, 60%, 100% { opacity: 0.4; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-4px); } }
 
         @media (max-width: 640px) {
             h1 { font-size: 2rem; }
@@ -594,7 +154,7 @@
 
 <div class="container">
     <header>
-        <h1><i class="fas fa-robot"></i> FAQ & AI Assistant</h1>
+        <h1><i class="fas fa-robot"></i> FAQ &amp; AI Assistant</h1>
         <p class="subtitle">
             <br>
             Ask Lora anything, powered by Gemini.
@@ -611,8 +171,8 @@
             <p>Type "talk to human" or "agent" to request a live representative. Seamless handoff when needed.</p>
         </div>
         <div class="card">
-            <h2><i class="fas fa-shield-alt"></i> Privacy First</h2>
-            <p>Conversations are encrypted, not permanently stored. Your data stays secure.</p>
+            <h2><i class="fas fa-shield-alt"></i> Your Privacy</h2>
+            <p>Your messages are saved with an anonymised identifier so our team can improve answers and follow up. Please don't share passwords or other sensitive details in the chat.</p>
         </div>
     </div>
 
@@ -625,7 +185,7 @@
             </div>
             <div class="faq-item">
                 <div class="faq-question">How do I request a live agent? <i class="fas fa-chevron-down faq-icon"></i></div>
-                <div class="faq-answer">Simply type "talk to human", "connect to agent", or "need support" in the chat. Lora will instantly transfer you if an agent is online.</div>
+                <div class="faq-answer">Simply type "talk to human", "connect to agent", or "need support" in the chat. Lora will transfer you if an agent is online, or take your contact details if not.</div>
             </div>
             <div class="faq-item">
                 <div class="faq-question">Is the AI free to use? <i class="fas fa-chevron-down faq-icon"></i></div>
@@ -633,13 +193,13 @@
             </div>
             <div class="faq-item">
                 <div class="faq-question">What data do you collect? <i class="fas fa-chevron-down faq-icon"></i></div>
-                <div class="faq-answer">Only minimal conversation data to improve responses. You remain anonymous unless you share contact details voluntarily.</div>
+                <div class="faq-answer">Your chat messages, saved with an anonymised identifier derived from your connection. You remain anonymous unless you share contact details voluntarily, for example when requesting a callback.</div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="ai-agent-button" id="aiAgentButton">
+<div class="ai-agent-button" id="aiAgentButton" role="button" tabindex="0" aria-label="Open chat">
     <i class="fas fa-comment-dots"></i>
     <div class="notification" id="notification">1</div>
 </div>
@@ -658,6 +218,7 @@
                 </div>
             </div>
         </div>
+        <button class="end-chat-btn" id="endChatBtn" type="button">End chat</button>
     </div>
     <div class="chat-body" id="chatBody">
         <div class="message agent-message">
@@ -668,26 +229,98 @@
     </div>
     <div class="chat-footer">
         <div class="chat-input-container">
-            <input type="text" class="chat-input" id="chatInput" placeholder="Ask something or type support…" autocomplete="off">
-            <button class="send-btn" id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            <input type="text" class="chat-input" id="chatInput" placeholder="Ask something or type support…" autocomplete="off" maxlength="2000">
+            <button class="send-btn" id="sendMessage" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
         </div>
     </div>
 </div>
 
 <script>
-    const API_URL = 'https://faq-two-murex.vercel.app/api/chat';
-    const DEMO_MODE = false;
+    // ── Settings ─────────────────────────────────────────────────────────────
+    const API_BASE = 'https://faq-two-murex.vercel.app';
+    const POLL_MS = 2000;            // how often to check for agent replies during a live chat
 
-    const CHANNEL_NAME = 'umbrellanet_livechat';
-    const bc = new BroadcastChannel(CHANNEL_NAME);
-    const userId = 'user_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+    // ── Text helpers (no page access, so they can be tested on their own) ────
+    // <pure>
+    function esc(s) {
+        return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // Turn bare web addresses into links, leaving existing links alone
+    function linkify(html) {
+        return html.split(/(<a\b[^>]*>.*?<\/a>)/gs).map(part => {
+            if (part.startsWith('<a ')) return part;
+            return part.replace(/(https?:\/\/[^\s<>"')\]]+)/g,
+                '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+        }).join('');
+    }
+
+    // Light markdown (bold, italic, links, code, lists). The text is escaped first, so nothing in it can run as HTML.
+    function formatMarkdown(text) {
+        if (!text) return '<p>No response received.</p>';
+        let content = esc(String(text).trim());
+
+        content = content.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        content = content.replace(/\*([^*\n]+?)\*/g, '<em>$1</em>');
+        content = content.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+            '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+
+        const out = [];
+        let list = null;                       // 'ul', 'ol' or null
+        const closeList = () => { if (list) { out.push(`</${list}>`); list = null; } };
+
+        content.split(/\r?\n/).forEach(line => {
+            if (line.trim() === '') { closeList(); return; }
+
+            const bullet = line.match(/^\s*[-•]\s+(.+)$/) || line.match(/^\s*\*\s+(.+)$/);
+            if (bullet) {
+                if (list !== 'ul') { closeList(); out.push('<ul>'); list = 'ul'; }
+                out.push(`<li>${bullet[1]}</li>`);
+                return;
+            }
+
+            const numbered = line.match(/^\s*(\d+)\.\s+(.+)$/);
+            if (numbered) {
+                if (list !== 'ol') { closeList(); out.push(`<ol start="${numbered[1]}">`); list = 'ol'; }
+                out.push(`<li>${numbered[2]}</li>`);
+                return;
+            }
+
+            closeList();
+            out.push(`<p>${line.replace(/`([^`]+)`/g, '<code>$1</code>')}</p>`);
+        });
+        closeList();
+
+        return linkify(out.join(''));
+    }
+
+    // Phrases that ask for a person. A bare word like "support" inside a longer question does not count.
+    const AGENT_TRIGGERS = [
+        /\b(speak|talk|chat)\s+(to|with)\s+(a\s+|an\s+)?(human|agent|person|representative|rep|staff|support)\b/i,
+        /\b(human|live)\s+(agent|support|help|chat)\b/i,
+        /\btransfer\s+(me\s+)?(to\s+)?(an?\s+)?(agent|human|person)\b/i,
+        /\bconnect\s+me\s+(to|with)\s+(an?\s+)?(agent|human|person)\b/i,
+        /\b(need|want)\s+(an?\s+)?(agent|human|representative|support)\b/i,
+        /\bescalate\b/i,
+        /\blive\s+person\b/i,
+        /^\s*(human|agent|support|representative|person)\s*[.!?]*\s*$/i
+    ];
+    function wantsLiveAgent(text) { return AGENT_TRIGGERS.some(rx => rx.test(text)); }
+    // </pure>
+
+    // ── State ────────────────────────────────────────────────────────────────
+    const sessionId = 'web_' + ((window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now() + '_' + Math.random().toString(36).slice(2));
     let userName = 'Guest';
 
-    let liveMode = false;
-    let waitingForAgent = false;
-    let connectedAgentName = null;
-    let agentOnlineGlobal = false;
-    let awaitingDetails = false;
+    let waitingForAgent = false;     // request sent, no agent yet
+    let liveMode = false;            // an agent has joined
+    let chatId = null;               // the live chat on the server
+    let lastMsgId = 0;               // newest live message already shown
+    let pollTimer = null;
+    let polling = false;
+    let pendingRequestText = '';     // what the visitor typed when asking for a person
+    let awaitingDetails = false;     // the contact form is on screen
 
     const aiBtn = document.getElementById('aiAgentButton');
     const modal = document.getElementById('chatModal');
@@ -699,28 +332,14 @@
     const chatAgentNameSpan = document.getElementById('chatAgentName');
     const chatAgentStatusSpan = document.getElementById('chatAgentStatus');
     const statusDotSpan = document.getElementById('statusDot');
+    const endChatBtn = document.getElementById('endChatBtn');
 
-    const AGENT_TRIGGERS = [
-        /\b(speak|talk|chat)\s+(to|with)\s+(a\s+)?(human|agent|person|representative|rep|staff|support)\b/i,
-        /\b(human|live)\s+(agent|support|help|chat)\b/i,
-        /\btransfer\s+(me\s+)?(to\s+)?(an?\s+)?(agent|human|person)\b/i,
-        /\bconnect\s+me\s+(to|with)\s+(an?\s+)?(agent|human|person)\b/i,
-        /\bneed\s+(an?\s+)?(agent|human|representative)\b/i,
-        /\bescalate\b/i,
-        /\bhuman\b/i,
-        /\bsupport\b/i,
-        /\bagent\b/i,
-        /\blive\s+person\b/i,
-    ];
+    // ── Header ───────────────────────────────────────────────────────────────
+    function setHeaderBot() { chatAgentNameSpan.textContent = 'Lora'; chatAgentStatusSpan.textContent = 'Online'; statusDotSpan.style.background = '#A4358F'; endChatBtn.style.display = 'none'; }
+    function setHeaderWaiting() { chatAgentNameSpan.textContent = 'Lora'; chatAgentStatusSpan.textContent = 'Connecting to agent…'; statusDotSpan.style.background = '#F59E0B'; endChatBtn.style.display = 'block'; endChatBtn.textContent = 'Cancel'; }
+    function setHeaderAgent(name) { chatAgentNameSpan.textContent = name || 'Live Agent'; chatAgentStatusSpan.textContent = 'Live Agent'; statusDotSpan.style.background = '#A4358F'; endChatBtn.style.display = 'block'; endChatBtn.textContent = 'End chat'; }
 
-    function wantsLiveAgent(text) { return AGENT_TRIGGERS.some(rx => rx.test(text)); }
-
-    function setHeaderBot() { chatAgentNameSpan.innerText = 'Lora'; chatAgentStatusSpan.innerText = 'Online'; statusDotSpan.style.background = '#A4358F'; }
-    function setHeaderWaiting() { chatAgentNameSpan.innerText = 'Lora'; chatAgentStatusSpan.innerText = 'Connecting to agent...'; statusDotSpan.style.background = '#F59E0B'; }
-    function setHeaderAgent(name) { chatAgentNameSpan.innerText = name || 'Live Agent'; chatAgentStatusSpan.innerText = 'Live Agent'; statusDotSpan.style.background = '#A4358F'; }
-
-    // ── Desktop Notifications ─────────────────────────────────────────────────
-
+    // ── Desktop notifications ────────────────────────────────────────────────
     function showNotifPermissionBanner() {
         if (document.getElementById('notifBanner')) return;
         const banner = document.createElement('div');
@@ -730,388 +349,325 @@
             <i class="fas fa-bell"></i>
             <span>Enable desktop notifications to be alerted when a live agent responds.</span>
             <button id="notifAllowBtn">Allow</button>
-            <button class="dismiss" id="notifDismissBtn">✕</button>
-        `;
+            <button class="dismiss" id="notifDismissBtn" aria-label="Dismiss">✕</button>`;
         document.body.appendChild(banner);
 
-        document.getElementById('notifAllowBtn').addEventListener('click', async () => {
-            banner.remove();
-            await Notification.requestPermission();
-        });
+        document.getElementById('notifAllowBtn').addEventListener('click', async () => { banner.remove(); await Notification.requestPermission(); });
         document.getElementById('notifDismissBtn').addEventListener('click', () => banner.remove());
-
         setTimeout(() => { if (banner.isConnected) banner.remove(); }, 12000);
     }
 
-    /**
-     * Notify the USER of activity (agent joined, agent sent a message).
-     * Clicking focuses the current window and opens the chat modal.
-     */
+    // Only when the visitor is not already looking at the open chat
     function sendDesktopNotification(title, body) {
         if (!('Notification' in window) || Notification.permission !== 'granted') return;
-        const n = new Notification(title, {
-            body,
-            icon: 'logo.png',
-            badge: 'logo.png',
-            tag: 'lora-user-chat',
-            renotify: true,
-            requireInteraction: true
-        });
-        n.onclick = () => {
-            window.focus();
-            modal.classList.add('active');
-            notificationBadge.style.display = 'none';
-            n.close();
-        };
+        if (!document.hidden && modal.classList.contains('active')) return;
+        const n = new Notification(title, { body, icon: 'logo.png', badge: 'logo.png', tag: 'lora-user-chat', renotify: true, requireInteraction: true });
+        n.onclick = () => { window.focus(); modal.classList.add('active'); notificationBadge.style.display = 'none'; n.close(); };
         setTimeout(() => n.close(), 60000);
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-
-    function linkifyHTML(html) {
-        return html.replace(
-            /(?<!href=["'])(?<!['"=])(https?:\/\/[^\s<>"')\]]+)/g,
-            '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
-        );
-    }
-
-    function formatAIResponseToHTML(text) {
-        if (!text) return '<p>✨ No response received.</p>';
-        let content = text.trim();
-    
-        // Markdown inline formatting
-        content = content.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-        content = content.replace(/__(.+?)__/g, '<strong>$1</strong>');
-        content = content.replace(/\*([^*\n]+?)\*/g, '<em>$1</em>');
-        content = content.replace(/_([^_\n]+?)_/g, '<em>$1</em>');
-    
-        // Markdown links [text](url) → <a>
-        content = content.replace(
-            /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
-            '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
-        );
-    
-        const lines = content.split(/\r?\n/);
-        let inList = false;
-        let listType = 'ul';
-        let htmlParts = [];
-        let orderedListCounter = 0;  // Track ordered list numbering
-    
-        for (let i = 0; i < lines.length; i++) {
-            let line = lines[i];
-    
-            // Skip empty lines but don't break lists
-            if (line.trim() === '') {
-                if (inList) {
-                    htmlParts.push(`</${listType}>`);
-                    inList = false;
-                    orderedListCounter = 0;
-                }
-                continue;
-            }
-    
-            // Unordered list item
-            const listMatch = line.match(/^[\s]*([\*\-\•])\s+(.+)$/);
-            if (listMatch) {
-                if (!inList || listType !== 'ul') {
-                    if (inList) htmlParts.push(`</${listType}>`);
-                    htmlParts.push('<ul style="margin: 0.5rem 0 0.5rem 1.5rem; padding-left: 0.5rem;">');
-                    inList = true;
-                    listType = 'ul';
-                    orderedListCounter = 0;
-                }
-                htmlParts.push(`<li style="margin-bottom: 0.5rem;">${listMatch[2]}</li>`);
-                continue;
-            }
-    
-            // Ordered list item - match numbers like "1.", "2.", "10."
-            const numMatch = line.match(/^[\s]*(\d+)\.\s+(.+)$/);
-            if (numMatch) {
-                if (!inList || listType !== 'ol') {
-                    if (inList) htmlParts.push(`</${listType}>`);
-                    htmlParts.push('<ol style="margin: 0.5rem 0 0.5rem 1.5rem; padding-left: 0.5rem;">');
-                    inList = true;
-                    listType = 'ol';
-                    orderedListCounter = 0;
-                }
-                // The browser will auto-number <li> elements starting from 1
-                // We don't need to preserve the original numbers
-                htmlParts.push(`<li style="margin-bottom: 0.5rem;">${numMatch[2]}</li>`);
-                continue;
-            }
-    
-            // Not a list item, close any open list
-            if (inList) {
-                htmlParts.push(`</${listType}>`);
-                inList = false;
-                orderedListCounter = 0;
-            }
-    
-            // Inline code
-            let processedLine = line.replace(/`([^`]+)`/g, '<code style="background: rgba(164, 53, 143, 0.1); padding: 2px 6px; border-radius: 12px; font-family: monospace;">$1</code>');
-            htmlParts.push(`<p style="margin: 0.5rem 0;">${processedLine}</p>`);
-        }
-    
-        if (inList) htmlParts.push(`</${listType}>`);
-    
-        let result = htmlParts.join('');
-        if (!result) result = `<p>${content}</p>`;
-    
-        // Convert any remaining bare URLs to links
-        result = linkifyHTML(result);
-    
-        return result;
-    }
-    function addFormattedMessage(contentHtml, sender) {
+    // ── Messages ─────────────────────────────────────────────────────────────
+    function appendBubble(innerHtml, cls) {
         const div = document.createElement('div');
-        div.classList.add('message', sender === 'user' ? 'user-message' : 'agent-message');
+        div.className = 'message ' + cls;
         const ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        if (sender === 'user') {
-            const safe = contentHtml.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
-            div.innerHTML = `<p>${linkifyHTML(safe)}</p><div class="timestamp">${ts}</div>`;
-        } else {
-            div.innerHTML = `${contentHtml}<div class="timestamp">${ts}</div>`;
-        }
+        div.innerHTML = innerHtml + `<div class="timestamp">${ts}</div>`;
         chatBody.insertBefore(div, typingDiv);
         chatBody.scrollTop = chatBody.scrollHeight;
     }
-
-    function addMessage(textOrHtml, sender, isHtml = false) {
-        if (sender === 'agent' && !isHtml) {
-            addFormattedMessage(formatAIResponseToHTML(textOrHtml), 'agent');
-        } else if (sender === 'user') {
-            addFormattedMessage(textOrHtml, 'user');
-        } else {
-            const div = document.createElement('div');
-            div.classList.add('message', sender === 'user' ? 'user-message' : 'agent-message');
-            const ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            if (sender === 'agent') {
-                div.innerHTML = `<p>${linkifyHTML(textOrHtml)}</p><div class="timestamp">${ts}</div>`;
-            } else {
-                const safe = textOrHtml.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
-                div.innerHTML = `<p>${linkifyHTML(safe)}</p><div class="timestamp">${ts}</div>`;
-            }
-            chatBody.insertBefore(div, typingDiv);
-            chatBody.scrollTop = chatBody.scrollHeight;
-        }
-    }
+    function addUserMessage(text)  { appendBubble(`<p>${linkify(esc(text))}</p>`, 'user-message'); }
+    function addBotMessage(text)   { appendBubble(formatMarkdown(text), 'agent-message'); }          // Lora (AI)
+    function addAgentMessage(text) { appendBubble(`<p>${linkify(esc(text))}</p>`, 'agent-message'); } // a person
 
     function addSystemNotice(text) {
         const div = document.createElement('div');
         div.className = 'system-notice';
-        div.innerHTML = text;
+        div.textContent = text;
         chatBody.insertBefore(div, typingDiv);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function addQuickAction(label, onClick) {
+        const wrap = document.createElement('div');
+        wrap.className = 'quick-actions';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = label;
+        btn.addEventListener('click', () => { wrap.remove(); onClick(); });
+        wrap.appendChild(btn);
+        chatBody.insertBefore(wrap, typingDiv);
         chatBody.scrollTop = chatBody.scrollHeight;
     }
 
     function showTyping() { typingDiv.classList.add('active'); chatBody.scrollTop = chatBody.scrollHeight; }
     function hideTyping() { typingDiv.classList.remove('active'); }
 
-    function showDetailsForm() {
+    // ── Server calls ─────────────────────────────────────────────────────────
+    async function apiCall(path, { method = 'GET', body, keepalive = false } = {}) {
+        const res = await fetch(API_BASE + path, {
+            method,
+            headers: body ? { 'Content-Type': 'application/json' } : undefined,
+            body: body ? JSON.stringify(body) : undefined,
+            keepalive
+        });
+        let data = null;
+        try { data = await res.json(); } catch (e) { /* empty reply */ }
+        return { ok: res.ok, status: res.status, data: data || {} };
+    }
+
+    // ── Contact form (nobody was available) ──────────────────────────────────
+    function showDetailsForm(reason) {
         if (awaitingDetails) return;
         awaitingDetails = true;
+
         const formDiv = document.createElement('div');
         formDiv.className = 'details-form';
-        formDiv.id = 'detailsForm';
         formDiv.innerHTML = `
-            <p>📬 No agents available right now. Leave your info and we'll reply soon.</p>
-            <input type="text" id="df_name" placeholder="Your name" autocomplete="name">
-            <input type="email" id="df_email" placeholder="Email address">
-            <input type="text" id="df_msg" placeholder="Message (optional)">
-            <button id="df_submit">Send details</button>
-        `;
+            <p>📬 Leave your details and our team will get back to you.</p>
+            <input type="text" id="df_name" placeholder="Your name" autocomplete="name" maxlength="100">
+            <input type="email" id="df_email" placeholder="Email address" autocomplete="email" maxlength="200">
+            <input type="tel" id="df_phone" placeholder="Phone (optional)" autocomplete="tel" maxlength="50">
+            <input type="text" id="df_msg" placeholder="Message (optional)" maxlength="500">
+            <div class="row">
+                <button id="df_submit" type="button">Send details</button>
+                <button id="df_cancel" type="button" class="ghost">Not now</button>
+            </div>`;
         chatBody.insertBefore(formDiv, typingDiv);
         chatBody.scrollTop = chatBody.scrollHeight;
 
-        document.getElementById('df_submit').addEventListener('click', async () => {
-            const name  = document.getElementById('df_name').value.trim();
-            const email = document.getElementById('df_email').value.trim();
-            const note  = document.getElementById('df_msg').value.trim();
-            if (!name || !email) {
-                if (!name)  document.getElementById('df_name').style.borderColor  = '#EF4444';
-                if (!email) document.getElementById('df_email').style.borderColor = '#EF4444';
+        const $ = (id) => formDiv.querySelector('#' + id);
+        const submit = $('df_submit');
+
+        $('df_cancel').addEventListener('click', () => { formDiv.remove(); awaitingDetails = false; });
+
+        submit.addEventListener('click', async () => {
+            const name = $('df_name').value.trim();
+            const email = $('df_email').value.trim();
+            const phone = $('df_phone').value.trim();
+            const note = $('df_msg').value.trim();
+
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            $('df_name').style.borderColor = name ? '' : '#EF4444';
+            $('df_email').style.borderColor = emailOk ? '' : '#EF4444';
+            if (!name || !emailOk) return;
+
+            submit.disabled = true;
+            submit.textContent = 'Sending…';
+            try {
+                const r = await apiCall('/api/missed-request', {
+                    method: 'POST',
+                    body: { session_id: sessionId, name, email, phone, message: note || pendingRequestText, reason }
+                });
+                if (!r.ok) throw new Error('rejected');
+            } catch (err) {
+                addSystemNotice("⚠️ We couldn't send your details. Please try again.");
+                submit.disabled = false;
+                submit.textContent = 'Send details';
                 return;
             }
+
             userName = name;
             formDiv.remove();
             awaitingDetails = false;
             addSystemNotice(`📨 Thanks ${name}, we'll contact you at ${email}.`);
-            addMessage("Your details have been shared with our team. We'll reach out as soon as possible. Meanwhile, feel free to ask me anything!", 'agent');
-        
-            // ── Push missed request record to Redis ──────────────────────────────
-            try {
-                const record = JSON.stringify({
-                    id:          `${userId}_${Date.now()}`,
-                    userId,
-                    userName:    name,
-                    email,
-                    note,
-                    lastMessage: 'User left contact details after agent timeout',
-                    reason:      'timeout',
-                    time:        new Date().toISOString(),
-                    hasChat:     true,
-                    sessionKey:  null   // no Redis chat key for widget sessions
-                });
-                // Save Request to Redis
-                await fetch('https://quiet-snapper-78920.upstash.io/rpush/umbrellanet_missed_requests/' + encodeURIComponent(record), {
-                    method: 'POST',
-                    headers: { Authorization: 'Bearer gQAAAAAAATRIAAIncDFmMTQwZmQyMTcyNDY0MWNkYmZkOGY0MDM3MjljODM3N3AxNzg5MjA' }
-                });
-            } catch (err) {
-                console.warn('Failed to log missed request:', err);
-            }
-            // ─────────────────────────────────────────────────────────────────────
+            addBotMessage("Your details have been shared with our team. We'll reach out as soon as possible. Meanwhile, feel free to ask me anything!");
         });
     }
 
+    // ── Live agent ───────────────────────────────────────────────────────────
     function resetToBot() {
         liveMode = false;
         waitingForAgent = false;
-        connectedAgentName = null;
-        awaitingDetails = false;
         setHeaderBot();
     }
 
-    async function requestAgentTransfer() {
-        if (waitingForAgent || liveMode) return;
-        waitingForAgent = true;
-        setHeaderWaiting();
-        addSystemNotice("⏳ Requesting a live agent — please hold up to 1 minute...");
-        bc.postMessage({ type: 'TRANSFER_REQUEST', userId, userName, lastMessage: 'user requested agent' });
-
-        setTimeout(() => {
-            if (waitingForAgent) {
-                waitingForAgent = false;
-                setHeaderBot();
-                addMessage("😔 No agents are available right now. Please leave your details and we'll follow up shortly.", 'agent');
-                showDetailsForm();
-            }
-        }, 60000);
+    function stopPolling() {
+        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
     }
 
-    const sessionId = 'web_signature_pink_' + Date.now();
+    async function requestAgentTransfer(text) {
+        if (waitingForAgent || liveMode) return;
+        waitingForAgent = true;
+        pendingRequestText = text || '';
+        setHeaderWaiting();
+        addSystemNotice('⏳ Requesting a live agent. This can take up to a minute…');
 
-    async function getAIResponse(userMsg) {
-        if (DEMO_MODE) {
-            await new Promise(r => setTimeout(r, 700));
-            return "**Gemini AI Demo**  \n*Here is a formatted response:*  \n\n- Bullet point one: helpful information.\n- Second bullet: structured nicely.\n\nVisit https://umbrellalabs.ai for more info or check out our docs at https://docs.umbrellalabs.ai.";
+        try {
+            const r = await apiCall('/api/live/request', {
+                method: 'POST',
+                body: { session_id: sessionId, name: userName, last_message: pendingRequestText }
+            });
+            if (!r.ok) throw new Error('request failed');
+
+            if (r.data.status === 'no_agents') {
+                resetToBot();
+                addBotMessage('😔 No agents are online right now. Please leave your details and we\'ll follow up shortly.');
+                showDetailsForm('no_agents');
+                return;
+            }
+
+            chatId = r.data.chat_id;
+            lastMsgId = 0;
+            stopPolling();
+            pollTimer = setInterval(pollLive, POLL_MS);
+            pollLive();
+        } catch (err) {
+            resetToBot();
+            addBotMessage("⚠️ I couldn't reach our team just now. Please leave your details and we'll follow up.");
+            showDetailsForm(null);
         }
-        const response = await fetch(API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ message: userMsg, session_id: sessionId })
+    }
+
+    async function pollLive() {
+        if (!chatId || polling) return;
+        polling = true;
+        try {
+            const r = await apiCall(`/api/live/poll?chat_id=${encodeURIComponent(chatId)}&after=${lastMsgId}`);
+            if (r.status === 404) { stopPolling(); chatId = null; resetToBot(); return; }
+            if (r.ok) handlePoll(r.data);      // network or server errors: just try again on the next tick
+        } catch (e) { /* offline for a moment */ }
+        finally { polling = false; }
+    }
+
+    function handlePoll(d) {
+        if (d.status === 'live' && !liveMode) {
+            waitingForAgent = false;
+            liveMode = true;
+            setHeaderAgent(d.agent_name || 'Support');
+            modal.classList.add('active');
+            sendDesktopNotification('✅ Agent Connected', `${d.agent_name || 'An agent'} has joined the chat. Click to reply.`);
+        }
+
+        (d.messages || []).forEach(m => {
+            if (m.id > lastMsgId) lastMsgId = m.id;
+            if (m.sender === 'system') {
+                addSystemNotice(m.text);
+            } else {
+                addAgentMessage(m.text);
+                modal.classList.add('active');
+                sendDesktopNotification(`💬 ${d.agent_name || 'Live Agent'}`, m.text.length > 80 ? m.text.slice(0, 77) + '…' : m.text);
+            }
         });
-        if (!response.ok) throw new Error(`API error ${response.status}`);
-        const data = await response.json();
-        if (data.error) throw new Error(data.error);
-        return data.response || data.answer || "I'm not sure, but I'm learning!";
+
+        if (d.status === 'ended') {
+            const wasLive = liveMode;
+            stopPolling(); chatId = null; resetToBot();
+            if (wasLive) {
+                addSystemNotice('🔄 The live chat has ended. You are now chatting with Lora (AI).');
+                addBotMessage("I'm back! Need any further help?");
+            }
+        } else if (d.status === 'expired') {
+            stopPolling(); chatId = null; resetToBot();
+            addBotMessage('😔 No agent was able to join in time. Please leave your details and we\'ll follow up shortly.');
+            showDetailsForm('timeout');
+        }
+    }
+
+    // The visitor ends or cancels the live chat
+    function endLiveChat() {
+        if (!chatId) return;
+        const id = chatId;
+        const wasLive = liveMode;
+        stopPolling(); chatId = null; resetToBot();
+        addSystemNotice(wasLive ? '🔄 You ended the live chat. You are now chatting with Lora (AI).' : 'Request cancelled.');
+        apiCall('/api/live/end', { method: 'POST', body: { chat_id: id } }).catch(() => {});
+    }
+    endChatBtn.addEventListener('click', endLiveChat);
+
+    // Leaving the page ends the chat so an agent is not left waiting
+    window.addEventListener('pagehide', () => {
+        if (chatId) apiCall('/api/live/end', { method: 'POST', body: { chat_id: chatId }, keepalive: true }).catch(() => {});
+    });
+
+    // ── AI replies ───────────────────────────────────────────────────────────
+    async function getAIResponse(userMsg) {
+        const r = await apiCall('/api/chat', { method: 'POST', body: { message: userMsg, session_id: sessionId } });
+        if (!r.ok || r.data.error) throw new Error(r.data.error || `API error ${r.status}`);
+        return { text: r.data.response || "I'm not sure, but I'm learning!", needsHuman: !!r.data.needs_human };
     }
 
     async function handleUserMessage(text) {
-        if (awaitingDetails) return;
-        addMessage(text, 'user');
+        addUserMessage(text);
+
         if (liveMode) {
-            bc.postMessage({ type: 'USER_MSG', userId, userName, text, time: new Date().toLocaleTimeString() });
+            try {
+                const r = await apiCall('/api/live/message', { method: 'POST', body: { chat_id: chatId, text } });
+                if (!r.ok) addSystemNotice(r.status === 409 ? 'This chat has ended.' : "⚠️ Your message wasn't sent. Please try again.");
+            } catch (err) {
+                addSystemNotice("⚠️ Your message wasn't sent. Please check your connection.");
+            }
             return;
         }
         if (waitingForAgent) {
-            addMessage("⏳ Still connecting you to an agent, please hold on...", 'agent');
+            addBotMessage('⏳ Still connecting you to an agent, please hold on…');
             return;
         }
         if (wantsLiveAgent(text)) {
-            requestAgentTransfer();
+            requestAgentTransfer(text);
             return;
         }
+
         showTyping();
         try {
-            const aiReply = await getAIResponse(text);
+            const reply = await getAIResponse(text);
             hideTyping();
-            addMessage(aiReply, 'agent', false);
+            addBotMessage(reply.text);
+            if (reply.needsHuman) addQuickAction('💬 Talk to a person', () => requestAgentTransfer(text));
         } catch (err) {
             hideTyping();
-            addMessage(`⚠️ AI service error: ${err.message || 'connection issue'}. Please try again.`, 'agent');
+            addBotMessage(`⚠️ AI service error: ${err.message || 'connection issue'}. Please try again.`);
         }
     }
 
-    bc.onmessage = (ev) => {
-        const msg = ev.data;
-        if (msg.type === 'AGENT_ONLINE') agentOnlineGlobal = true;
-        if (msg.type === 'AGENT_OFFLINE') agentOnlineGlobal = false;
-
-        if (msg.type === 'AGENT_ACCEPT' && msg.userId === userId) {
-            waitingForAgent = false;
-            liveMode = true;
-            connectedAgentName = msg.agentName || 'Support';
-            setHeaderAgent(connectedAgentName);
-            addSystemNotice(`✅ Connected to live agent: ${connectedAgentName}`);
-            addMessage(`Hi! I'm ${connectedAgentName}. How can I assist you today?`, 'agent');
-            modal.classList.add('active');
-
-            sendDesktopNotification(
-                '✅ Agent Connected',
-                `${connectedAgentName} has joined the chat. Click to reply.`
-            );
-        }
-        if (msg.type === 'AGENT_DENY' && msg.userId === userId) {
-            waitingForAgent = false;
-            setHeaderBot();
-            addMessage("😔 No agents are available right now. Leave your details and we'll follow up with you.", 'agent');
-            showDetailsForm();
-        }
-        if (msg.type === 'AGENT_MSG' && msg.userId === userId && liveMode) {
-            addMessage(msg.text, 'agent');
-            modal.classList.add('active');
-
-            sendDesktopNotification(
-                `💬 ${connectedAgentName || 'Live Agent'}`,
-                msg.text.length > 80 ? msg.text.slice(0, 77) + '…' : msg.text
-            );
-        }
-        if (msg.type === 'AGENT_EXIT' && msg.userId === userId) {
-            resetToBot();
-            addSystemNotice('🔄 Agent ended the session. You are now chatting with Lora (AI).');
-            addMessage("I'm back! Need any further help?", 'agent');
-        }
-    };
-
-    aiBtn.addEventListener('click', () => {
+    // ── Chat window ──────────────────────────────────────────────────────────
+    // Closing the window only hides it. A live chat carries on, and the agent's reply reopens it.
+    function toggleChat() {
         if (modal.classList.contains('active')) {
             modal.classList.remove('active');
-            if (liveMode || waitingForAgent) {
-                bc.postMessage({ type: 'USER_DISCONNECT', userId });
-                resetToBot();
-            }
         } else {
             modal.classList.add('active');
             notificationBadge.style.display = 'none';
             setTimeout(() => chatInput.focus(), 200);
         }
-    });
+    }
+    aiBtn.addEventListener('click', toggleChat);
+    aiBtn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleChat(); } });
 
     document.addEventListener('click', (e) => {
         if (!modal.contains(e.target) && !aiBtn.contains(e.target) && modal.classList.contains('active')) {
             modal.classList.remove('active');
-            if (liveMode || waitingForAgent) {
-                bc.postMessage({ type: 'USER_DISCONNECT', userId });
-                resetToBot();
-            }
         }
     });
 
-    sendBtn.addEventListener('click', () => { const val = chatInput.value.trim(); if (val) { chatInput.value = ''; handleUserMessage(val); } });
+    sendBtn.addEventListener('click', () => {
+        const val = chatInput.value.trim();
+        if (val) { chatInput.value = ''; handleUserMessage(val); }
+    });
     chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendBtn.click(); } });
 
-    document.querySelectorAll('.faq-answer').forEach(el => {
-        el.addEventListener('click', (e) => {
-            if (e.target === el || el.contains(e.target)) {
-                const text = el.innerText.trim().slice(0, 80);
-                if (text.length > 5) {
-                    modal.classList.add('active');
-                    notificationBadge.style.display = 'none';
-                    chatInput.value = `Tell me about: ${text}`;
-                    chatInput.focus();
-                }
-            }
+    // ── FAQ list ─────────────────────────────────────────────────────────────
+    document.querySelectorAll('.faq-item').forEach(item => {
+        const question = item.querySelector('.faq-question');
+        const answer = item.querySelector('.faq-answer');
+        question.setAttribute('role', 'button');
+        question.setAttribute('tabindex', '0');
+        question.setAttribute('aria-expanded', 'false');
+
+        const toggle = () => {
+            const open = item.classList.toggle('active');
+            question.setAttribute('aria-expanded', String(open));
+        };
+        question.addEventListener('click', toggle);
+        question.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+
+        // Clicking an open answer asks Lora about that question
+        answer.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const q = question.textContent.trim();
+            modal.classList.add('active');
+            notificationBadge.style.display = 'none';
+            chatInput.value = `Tell me more: ${q}`;
+            chatInput.focus();
         });
     });
 
